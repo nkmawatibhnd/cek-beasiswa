@@ -1,5 +1,7 @@
 # Cek Kelayakan Beasiswa
 
+Nama: Nikmawati | NIM: 123456789 | Mata kuliah: Implementasi & Pengujian Perangkat Lunak
+
 Aplikasi web PHP sederhana untuk mengecek beasiswa mana saja yang syaratnya sudah dipenuhi seorang mahasiswa.
 
 ## Masalah yang diselesaikan
@@ -28,19 +30,12 @@ cek-beasiswa/
 
 ## Cara menjalankan
 
-1. Pastikan PHP 7.4 atau lebih baru sudah terpasang (cek dengan `php -v`). Bisa juga memakai XAMPP/Laragon.
-2. Clone repositori ini:
-   ```
-   git clone https://github.com/USERNAME/cek-beasiswa.git
-   cd cek-beasiswa
-   ```
-3. Jalankan server bawaan PHP:
-   ```
-   php -S localhost:8000
-   ```
-4. Buka `http://localhost:8000` di browser.
+1. Pasang Laragon (atau XAMPP), lalu klik **Start All**.
+2. Clone atau download repositori ini: https://github.com/nkmawatibhnd/cek-beasiswa
+3. Salin foldernya ke `laragon/www/cek-beasiswa`.
+4. Buka `http://localhost/cek-beasiswa` di browser.
 
-Jika memakai XAMPP, salin folder `cek-beasiswa` ke `htdocs`, lalu buka `http://localhost/cek-beasiswa`.
+Alternatif tanpa Laragon (butuh PHP 7.4+): jalankan `php -S localhost:8000` di dalam folder project, lalu buka `http://localhost:8000`.
 
 ## Contoh data untuk dicoba
 
