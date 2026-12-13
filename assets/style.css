@@ -1,0 +1,29 @@
+:root{--bg:#EEF3F7;--surface:#fff;--ink:#1C2541;--muted:#5B6782;--primary:#1F6F8B;--ok:#2E7D4F;--no:#B3261E;--line:#D5DEE8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,sans-serif;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:2.5rem 1.25rem}
+h1{font-size:2.25rem;font-weight:800;margin:0 0 .5rem;letter-spacing:-.02em}
+header p{color:var(--muted);margin:0 0 2rem;max-width:60ch}
+form{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.5rem;display:grid;gap:1rem}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+label{display:grid;gap:.35rem;font-weight:600;font-size:.92rem}
+input{font:inherit;padding:.6rem .75rem;border:1px solid var(--line);border-radius:8px;width:100%}
+input:focus,button:focus{outline:3px solid #9CC9DA;outline-offset:1px}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:.5rem}
+.check{display:flex;align-items:center;gap:.6rem;font-weight:400}
+.check input{width:auto}
+button{font:inherit;font-weight:700;background:var(--primary);color:#fff;border:0;border-radius:8px;padding:.8rem;cursor:pointer}
+button:hover{background:#185a71}
+.error{color:var(--no);font-weight:600}
+.hasil h2{font-size:1.4rem;margin:2.5rem 0 1rem}
+article{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--no);border-radius:10px;padding:1rem 1.25rem;margin-bottom:1rem}
+article.layak{border-left-color:var(--ok)}
+.judul{display:flex;justify-content:space-between;gap:1rem;align-items:baseline;flex-wrap:wrap}
+h3{margin:0;font-size:1.1rem}
+.status{font-size:.85rem;font-weight:700;color:var(--no)}
+.layak .status{color:var(--ok)}
+.penyelenggara{margin:.2rem 0 .6rem;color:var(--muted);font-size:.9rem}
+ul{list-style:none;padding:0;margin:0;display:grid;gap:.3rem}
+li.ok{color:var(--ok)} li.no{color:var(--no)}
+footer{margin-top:2rem;color:var(--muted);font-size:.85rem}
+@media (max-width:560px){.row{grid-template-columns:1fr}h1{font-size:1.75rem}}
