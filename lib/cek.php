@@ -40,3 +40,24 @@ function cekKelayakan(array $m, array $b): array {
     $layak = !in_array(false, array_column($hasil, 0), true);
     return ['layak' => $layak, 'hasil' => $hasil];
 }
+
+/** Mengubah syarat sebuah beasiswa menjadi daftar kalimat yang mudah dibaca. */
+function labelSyarat(array $s): array {
+    $l = [];
+    if (isset($s['ipk_min'])) $l[] = "IPK minimal {$s['ipk_min']}";
+    if (isset($s['semester_min'])) $l[] = "Semester {$s['semester_min']}–{$s['semester_max']}";
+    if (isset($s['penghasilan_max'])) $l[] = 'Penghasilan orang tua maksimal ' . rupiah($s['penghasilan_max']);
+    if (isset($s['tanggungan_min'])) $l[] = "Tanggungan minimal {$s['tanggungan_min']} orang";
+    if (!empty($s['sertifikat_prestasi'])) $l[] = 'Punya sertifikat prestasi';
+    if (!empty($s['aktif_organisasi'])) $l[] = 'Aktif di organisasi';
+    if (!empty($s['tidak_menerima_lain'])) $l[] = 'Tidak sedang menerima beasiswa lain';
+    return $l;
+}
+
+/**
+ * IPS (nilai semester ini) minimal agar IPK kumulatif mencapai target.
+ * Rumus: (target × total SKS − IPK × SKS lalu) ÷ SKS semester ini
+ */
+function ipsDibutuhkan(float $ipk, int $sksLalu, int $sksIni, float $target): float {
+    return ($target * ($sksLalu + $sksIni) - $ipk * $sksLalu) / $sksIni;
+}
