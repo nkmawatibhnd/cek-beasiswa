@@ -1,5 +1,6 @@
 <?php
 require __DIR__ . '/lib/cek.php';
+require __DIR__ . '/lib/layout.php';
 $daftar = require __DIR__ . '/data/beasiswa.php';
 
 $m = null;
@@ -20,19 +21,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 $v = fn($k, $d = '') => htmlspecialchars((string) ($_POST[$k] ?? $d));
 $c = fn($k) => isset($_POST[$k]) ? 'checked' : '';
+
+tampilHeader('Cek kelayakan', 'index');
 ?>
-<!DOCTYPE html>
-<html lang="id">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cek Kelayakan Beasiswa</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css">
-</head>
-<body>
-<main>
   <header>
     <h1>Cek kelayakan beasiswa</h1>
     <p>Isi data kamu sekali, lalu lihat beasiswa mana yang syaratnya sudah kamu penuhi dan mana yang belum.</p>
@@ -82,7 +73,4 @@ $c = fn($k) => isset($_POST[$k]) ? 'checked' : '';
       <?php endforeach; ?>
     </section>
   <?php endif; ?>
-  <footer>Data beasiswa adalah data contoh untuk keperluan tugas.</footer>
-</main>
-</body>
-</html>
+<?php tampilFooter();
