@@ -12,11 +12,11 @@ Aplikasi web PHP sederhana untuk mengecek beasiswa mana saja yang syaratnya suda
 
 **Yang ingin dipermudah:** cukup isi data diri sekali, lalu langsung melihat daftar beasiswa yang memenuhi syarat beserta alasan syarat mana yang lolos dan mana yang belum.
 
-## Fitur utama
+## Fitur
 
-Form pengecekan kelayakan: mahasiswa mengisi IPK, semester, penghasilan orang tua, jumlah tanggungan, dan status prestasi/organisasi/beasiswa lain. Aplikasi mencocokkan data tersebut dengan semua beasiswa dan menampilkan hasil per syarat (✓ / ✗). Tidak perlu login.
-
-Data beasiswa adalah **data contoh (fiktif)** yang disimpan di `data/beasiswa.php`.
+1. **Cek kelayakan** (index.php): isi data diri, lihat beasiswa mana yang syaratnya terpenuhi.
+2. **Daftar beasiswa** (daftar.php): lihat semua beasiswa beserta syaratnya, dengan pencarian.
+3. **Target IPK** (target.php): hitung IPS minimal semester ini agar IPK mencapai syarat beasiswa.
 
 ## Struktur folder
 
