@@ -15,9 +15,11 @@ function cekKelayakan(array $m, array $b): array {
         $hasil[] = [$m['ipk'] >= $s['ipk_min'],
             "IPK minimal {$s['ipk_min']} (kamu: {$m['ipk']})"];
     }
-    if (isset($s['semester_min'], $s['semester_max'])) {
-        $ok = $m['semester'] >= $s['semester_min'] && $m['semester'] <= $s['semester_max'];
-        $hasil[] = [$ok, "Semester {$s['semester_min']}–{$s['semester_max']} (kamu: {$m['semester']})"];
+    if (isset($s['semester_min']) || isset($s['semester_max'])) {
+        $min = $s['semester_min'] ?? 1;    // tanpa batas bawah: mulai semester 1
+        $max = $s['semester_max'] ?? 14;   // tanpa batas atas: sampai semester 14 (batas form)
+        $ok = $m['semester'] >= $min && $m['semester'] <= $max;
+        $hasil[] = [$ok, "Semester {$min}–{$max} (kamu: {$m['semester']})"];
     }
     if (isset($s['penghasilan_max'])) {
         $hasil[] = [$m['penghasilan'] <= $s['penghasilan_max'],
@@ -45,7 +47,7 @@ function cekKelayakan(array $m, array $b): array {
 function labelSyarat(array $s): array {
     $l = [];
     if (isset($s['ipk_min'])) $l[] = "IPK minimal {$s['ipk_min']}";
-    if (isset($s['semester_min'])) $l[] = "Semester {$s['semester_min']}–{$s['semester_max']}";
+    if (isset($s['semester_min']) || isset($s['semester_max'])) $l[] = 'Semester ' . ($s['semester_min'] ?? 1) . '–' . ($s['semester_max'] ?? 14);
     if (isset($s['penghasilan_max'])) $l[] = 'Penghasilan orang tua maksimal ' . rupiah($s['penghasilan_max']);
     if (isset($s['tanggungan_min'])) $l[] = "Tanggungan minimal {$s['tanggungan_min']} orang";
     if (!empty($s['sertifikat_prestasi'])) $l[] = 'Punya sertifikat prestasi';
